@@ -1,0 +1,123 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+main {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loader {
+  display: inline-grid;
+  width: 250px;
+  height: 250px;
+  border: 3px dotted red;
+  /*background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('fondo2.avif');*/
+  background-image: url('fondo2.avif');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.loader:before,
+.loader:after {
+  content: "";
+  grid-area: 1/1;
+  border-radius: 50%;
+}
+
+.loader:before {
+  margin: 25%;
+  background-image: url('ball.jpg');
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+  transform: rotate(0turn) translate(42%) rotate(0turn);
+  animation: balanceo 2s alternate infinite ease-in-out;
+}
+
+.loader:after {
+  padding: 5%;
+  margin: 0;
+  background: repeating-conic-gradient(from -15deg, #C02942 0 30deg, #0B486B 0 60deg);
+  mask: conic-gradient(from 75deg, #000 210deg, #0000 0) content-box exclude,
+    conic-gradient(from 75deg, #000 210deg, #0000 0);
+}
+
+@keyframes balanceo {
+  to {
+    transform: rotate(.5turn) translate(42%) rotate(-.65turn);
+  }
+}
+
+.loading-text {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  font-size: 32px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  z-index: 10;
+}
+
+.loading-text span {
+  display: inline-block;
+  animation: bounce 2s alternate infinite ease-in-out;
+}
+
+.loading-text span:nth-child(1) {
+  animation-delay: 0s;
+  color: #C02942;
+}
+
+.loading-text span:nth-child(2) {
+  animation-delay: 0.1s;
+  color: #0B486B;
+}
+
+.loading-text span:nth-child(3) {
+  animation-delay: 0.2s;
+  color: #C02942;
+}
+
+.loading-text span:nth-child(4) {
+  animation-delay: 0.3s;
+  color: #0B486B;
+}
+
+.loading-text span:nth-child(5) {
+  animation-delay: 0.4s;
+  color: #C02942;
+}
+
+.loading-text span:nth-child(6) {
+  animation-delay: 0.5s;
+  color: #0B486B;
+}
+
+.loading-text span:nth-child(7) {
+  animation-delay: 0.6s;
+  color: #C02942;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
