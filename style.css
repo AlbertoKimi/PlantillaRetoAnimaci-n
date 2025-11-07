@@ -16,6 +16,8 @@ main {
   width: 250px;
   height: 250px;
   border: 3px dotted red;
+  border-radius: 10px;
+  box-shadow: 5px 10px 15px rgba(0, 0, 0, 0.5);
   /*background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('fondo2.avif');*/
   background-image: url('fondo2.avif');
   background-size: cover;
